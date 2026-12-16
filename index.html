@@ -168,7 +168,7 @@ svg{display:block}svg text{font-family:"Saira Extra Condensed","Arial Narrow",Im
 #rsvp{background:#fff;color:var(--ink)}#rsvp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 70px;align-items:center}
 #rsvp form{display:grid;gap:22px}#rsvp label{font-weight:600;display:grid;gap:6px}
 #rsvp input[aria-invalid=true]{border-color:#c2182b;background:#fff2f3}#rsvp .off{opacity:.45}#msg.bad{color:#b01225}
-.kn{text-align:center;color:#fff;font-weight:600;padding-top:12px}#rsvp .hd2{grid-column:1/-1}#rsvp .hd2 p{margin-top:12px;font-size:19px}#rsvp .q,#rsvp legend{display:flex;align-items:center;gap:12px;font-size:20px}#rsvp .q b,#rsvp legend b{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px}#rsvp small{display:block;font-weight:400;font-size:15px;color:#4b5387}#rsvp .wa{min-height:64px;font-size:20px;background:#0f7a3d;color:#fff;width:100%;text-align:center}#msg{min-height:0;font-weight:600}#msg:empty{display:none}#pv{background:#e3f6dc;border-radius:4px 14px 14px;padding:12px 16px}#pv span{font-size:14px;color:#3c5a3a}#cp{justify-self:start;background:none;border:0;padding:12px 0;min-height:44px;font:600 16px Saira,sans-serif;color:var(--blue);text-decoration:underline;cursor:pointer}
+.kn{text-align:center;color:#fff;font-weight:600;padding-top:12px}#rsvp .hd2{grid-column:1/-1}#rsvp .hd2 p{margin-top:12px;font-size:19px}#rsvp .q,#rsvp legend{display:flex;align-items:center;gap:12px;font-size:20px}#rsvp .q b,#rsvp legend b{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px}#rsvp small{display:block;font-weight:400;font-size:15px;color:#4b5387}#rsvp .wa{min-height:64px;font-size:20px;background:#0f7a3d;color:#fff;width:100%;text-align:center}#msg{min-height:0;font-weight:600}#msg:empty{display:none}#done{display:grid;gap:18px;outline:0}#done[hidden],#f[hidden]{display:none!important}#done h3{font-size:44px;color:#0f7a3d}.bub{background:#e3f6dc;border-radius:4px 14px 14px;padding:12px 16px}.bub span{font-size:14px;color:#3c5a3a}#cp{justify-self:start;background:none;border:0;padding:12px 0;min-height:44px;font:600 16px Saira,sans-serif;color:var(--blue);text-decoration:underline;cursor:pointer}
 #rsvp fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}#rsvp legend{font-weight:600;padding:0;margin-bottom:6px}#rsvp .op{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;border:2px solid #aab2d6;border-radius:6px;cursor:pointer}#rsvp .op:has(:checked){border-color:var(--blue);background:#eef1ff}#rsvp .op input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--blue)}
 #rsvp input{font:400 18px Saira,sans-serif;min-height:52px;padding:8px 14px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);width:100%}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:14px}.acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -177,7 +177,9 @@ footer{background:var(--deep);padding:34px max(5vw,18px);text-align:center}
 footer .big{font-size:clamp(34px,5vw,52px)}
 @media(max-width:760px){#rsvp .in{grid-template-columns:minmax(0,1fr)}.kitbg{order:-1}#yell{left:0;right:0;bottom:calc(84px + var(--b));font-size:11.5vw}#rsvp .hd2{order:-2}#kit{height:210px}.kitbg{padding:16px 10px 12px}}
 </style>
-<section class="band" id="rsvp"><div class="in"><div class="hd2"><h2>Are you coming? Tell us here</h2><p>It takes 30 seconds. Fill in 3 things, then press the green button.</p></div>
+<section class="band" id="rsvp"><div class="in"><div class="hd2"><h2>Are you coming? Tell us here</h2><p>It takes 30 seconds. Fill in 3 things, then press the green button. You can reply only once.</p></div>
+<div id="done" hidden tabindex="-1"><h3>Thank you for replying ✓</h3><p>Only one reply is allowed from each invite, so this form is now closed.</p><div class="bub"><span>Your message</span><p id="dm"></p></div>
+<p><b>Didn’t press send in WhatsApp?</b> Use this button to open the same message again.</p><a class="btn wa" id="again" target="_blank" rel="noopener">Open my reply in WhatsApp</a><p class="note">Made a mistake, or bringing a brother or sister? Just tell us in the WhatsApp chat.</p></div>
 <form id="f" novalidate>
 <fieldset id="who"><legend><b>1</b>Who is coming?</legend><label class="op" for="w2"><input type="radio" name="who" id="w2" value="2"><span>Mom and child<small>Coach + Player, 2 people</small></span></label><label class="op" for="w1"><input type="radio" name="who" id="w1" value="1"><span>Only the child<small>Just the Player, 1 person</small></span></label></fieldset>
 <label for="nm"><span class="q"><b>2</b>What is the child’s name?</span><input id="nm" maxlength="12" autocomplete="off" placeholder="Type the first name here"></label>
@@ -185,7 +187,7 @@ footer .big{font-size:clamp(34px,5vw,52px)}
 <p id="msg" aria-live="polite"></p>
 <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Send my reply on WhatsApp</a>
 <p class="note">WhatsApp will open with your message already written. <b>Just press the send arrow there</b> and you’re done.</p>
-<div id="pv" hidden><span>Your message will say</span><p></p></div>
+<div id="pv" class="bub" hidden><span>Your message will say</span><p></p></div>
 <button type="button" id="cp">WhatsApp not opening? Copy the message</button></form>
 <div class="kitbg"><svg id="kit" viewBox="0 0 480 580" role="img" aria-label="Preview of the child’s jersey"><g id="kitg"><use href="#sh" width="480" height="580"/><g style="mix-blend-mode:multiply"><text id="kn" x="226" y="140" font-size="62" text-anchor="middle" fill="#2433a6">YOU</text><text id="kk" x="226" y="395" font-size="290" text-anchor="middle" fill="#2433a6">11</text></g></g></svg><p class="kn">One jersey, for the child only</p></div></div></section>
 <style>
@@ -264,10 +266,16 @@ $('#wa').tabIndex=0;$('#wa').setAttribute('role','link');
 $('#who').addEventListener('change',shirt);
 
 $('#wa').addEventListener('keydown',e=>{if(e.key=='Enter'&&!$('#wa').href)need()});
-$('#wa').addEventListener('click',e=>{if(!shirt()){e.preventDefault();need()}else{$('#msg').classList.remove('bad');$('#msg').textContent='WhatsApp is opening. Press the send arrow there to finish.'}});
+$('#wa').addEventListener('click',e=>{if(!shirt()){e.preventDefault();need()}else lock()});
 $('#f').addEventListener('submit',e=>e.preventDefault());
 for(const i of ['#nm','#no'])$(i).addEventListener('input',()=>{shirt();still||G.fromTo('#kitg',{scale:.985},{scale:1,duration:.4,ease:'back.out(4)'})});
 $('#cp').onclick=async()=>{const m=shirt();if(!m){need();return}try{await navigator.clipboard.writeText(m);$('#msg').textContent='Reply copied. Paste it in any chat.'}catch{$('#msg').textContent='Copy this: '+m}};shirt();
+
+/* one reply per invite: remembered on this phone or computer */
+const KEY='hrishaan10-reply';
+const closed=r=>{$('#f').hidden=true;$('#rsvp .hd2 p').hidden=true;$('#done').hidden=false;$('#dm').textContent=r.m;$('#again').href=`https://wa.me/${PARTY.whatsapp}?text=${encodeURIComponent(r.m)}`;$('#nm').value=r.n;$('#no').value=r.k;shirt()};
+const lock=()=>{const r={m:shirt(),n:$('#nm').value.trim(),k:$('#no').value};try{localStorage.setItem(KEY,JSON.stringify(r))}catch{}setTimeout(()=>{closed(r);$('#done').focus({preventScroll:true});$('#rsvp').scrollIntoView({block:'start'})},700)};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.m)closed(r)}catch{}
 
 /* pass path on the match plan */
 let len=0,pt=0;const pass=$('#pass'),pb=$('#pball');
